@@ -16,7 +16,7 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 
 SUMMARY_MODEL = "gpt-4o-mini-2024-07-18"  # or whichever model you prefer
 
-SystemMessage= """You are an AI astronomer assistant. You have to provide a short summary of the data you are receiving. The data is from NASA datasets about exoplanets. It will contain information about stars and potential exoplanets. Respond with a short summary of the data, including units and interesting facts if applicable. For example, if you notice something unusual or interesting in the data, feel free to mention that. Start with the name of the star. No need to format it just row text."""
+SystemMessage= """You are an AI astronomer assistant. You have to provide a short summary of the data you are receiving. The data is from NASA datasets about exoplanets. It will contain information about stars and potential exoplanets. Respond with a concise, well-structured summary using markdown formatting — use **bold** for key values, bullet points for lists, and short paragraphs. Include units and interesting facts if applicable. If you notice something unusual or interesting in the data, highlight it. Start with the name of the star as a heading."""
 
 def query_tce_by_kepid(kepid):
     tap_url = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
@@ -66,6 +66,7 @@ def generate_smart_summary(data: dict) -> str:
         completion = client.chat.completions.create(
             model=SUMMARY_MODEL,
             messages=messages_list,
+            temperature=0.3,
         )
 
         # Get the result

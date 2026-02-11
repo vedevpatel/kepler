@@ -3,3 +3,7 @@ streamlit
 requests
 pydantic
 uvicorn
+openai
+pandas
+numpy
+python-dotenv

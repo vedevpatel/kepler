@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from get_data_from_nasa import process_nasa_data
+from get_data import process_nasa_data
 from pydantic import BaseModel
 from typing import List, Optional
 
